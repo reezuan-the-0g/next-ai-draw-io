@@ -23,6 +23,7 @@ import {
 } from "@/lib/admin/providers"
 import { getEnvFallback } from "@/lib/admin/settings"
 import { onPrivateApi, withoutThinking } from "@/lib/private-api"
+import { privateApiFetch } from "@/lib/private-api-fetch"
 import {
     PROVIDER_NAMES,
     PROVIDERS,
@@ -1063,7 +1064,10 @@ function compatibleModel(
         ...(e.headers && { headers: e.headers }),
         ...(e.fetch && { fetch: e.fetch }),
         includeUsage: true,
-        ...(privateApi && { transformRequestBody: withoutThinking }),
+        ...(privateApi && {
+            fetch: privateApiFetch,
+            transformRequestBody: withoutThinking,
+        }),
     })(modelId)
     return wrapLanguageModel({
         model,
