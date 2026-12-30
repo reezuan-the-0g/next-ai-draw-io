@@ -6,6 +6,9 @@ export async function register() {
     if (process.env.NEXT_RUNTIME === "nodejs") {
         const { applyToEnv } = await import("@/lib/admin/settings")
         applyToEnv()
+        // 0G demo: with PC_API_KEY set, the server's model is on 0G Private API
+        const { applyPrivateApi } = await import("@/lib/private-api")
+        applyPrivateApi()
     }
 
     // Skip telemetry if Langfuse env vars are not configured

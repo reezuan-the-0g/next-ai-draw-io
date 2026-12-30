@@ -22,6 +22,7 @@ import {
     loadAdminProviders,
 } from "@/lib/admin/providers"
 import { getEnvFallback } from "@/lib/admin/settings"
+import { onPrivateApi, withoutThinking } from "@/lib/private-api"
 import {
     PROVIDER_NAMES,
     PROVIDERS,
@@ -1053,6 +1054,8 @@ function compatibleModel(
     modelId: string,
     e: Endpoint,
 ): LanguageModel {
+    // 0G demo: a call on the Private API key goes with thinking off
+    const privateApi = onPrivateApi(e.apiKey)
     const model = createOpenAICompatible({
         name: provider,
         apiKey: e.apiKey,
@@ -1060,6 +1063,7 @@ function compatibleModel(
         ...(e.headers && { headers: e.headers }),
         ...(e.fetch && { fetch: e.fetch }),
         includeUsage: true,
+        ...(privateApi && { transformRequestBody: withoutThinking }),
     })(modelId)
     return wrapLanguageModel({
         model,
