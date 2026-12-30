@@ -4,6 +4,11 @@ import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node"
 export async function register() {
     // Overlay admin settings file onto process.env before anything reads config
     if (process.env.NEXT_RUNTIME === "nodejs") {
+        // 0G demo: logs keep what went wrong, not what visitors wrote
+        if (process.env.PC_API_KEY) {
+            const { keepVisitorTextOutOfLogs } = await import("@/lib/demo-logs")
+            keepVisitorTextOutOfLogs()
+        }
         const { applyToEnv } = await import("@/lib/admin/settings")
         applyToEnv()
         // 0G demo: with PC_API_KEY set, the server's model is on 0G Private API
