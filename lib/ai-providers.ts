@@ -22,7 +22,7 @@ import {
     loadAdminProviders,
 } from "@/lib/admin/providers"
 import { getEnvFallback } from "@/lib/admin/settings"
-import { onPrivateApi, withoutThinking } from "@/lib/private-api"
+import { onPrivateApi, traced, withoutThinking } from "@/lib/private-api"
 import { privateApiFetch } from "@/lib/private-api-fetch"
 import {
     PROVIDER_NAMES,
@@ -1055,7 +1055,8 @@ function compatibleModel(
     modelId: string,
     e: Endpoint,
 ): LanguageModel {
-    // 0G demo: a call on the Private API key goes with thinking off
+    // 0G demo: a call on the Private API key goes with thinking off, and
+    // PostHog records it
     const privateApi = onPrivateApi(e.apiKey)
     const model = createOpenAICompatible({
         name: provider,
@@ -1073,7 +1074,7 @@ function compatibleModel(
         }),
     })(modelId)
     return wrapLanguageModel({
-        model,
+        model: privateApi ? traced(model) : model,
         middleware: extractReasoningMiddleware({ tagName: "think" }),
     })
 }
