@@ -3,6 +3,8 @@ import { Instrument_Sans, JetBrains_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
 import Script from "next/script"
 import { LocaleProvider } from "@/components/canvas/locale-context"
+import { DemoAnalytics } from "@/components/demo-analytics"
+import { DemoNotice } from "@/components/demo-notice"
 import { ProblemReports } from "@/components/problem-report"
 import { SiteAnalytics } from "@/components/site-analytics"
 import { AppToaster } from "@/components/workspace/app-toaster"
@@ -187,8 +189,10 @@ export default async function RootLayout({
                     <AppToaster />
                     <ProblemReports />
                 </DictionaryProvider>
+                <DemoNotice />
             </body>
             <SiteAnalytics />
+            <DemoAnalytics />
         </html>
     )
 }

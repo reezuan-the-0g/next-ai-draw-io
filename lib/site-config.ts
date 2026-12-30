@@ -8,6 +8,8 @@ export interface SiteConfig {
     usageLog?: boolean
     /** What a message's pictures may come to for the server's own model */
     imageBudget?: number
+    /** 0G demo: PostHog page view counts, when the server has a token */
+    posthog?: { token: string; host: string; repo: string }
 }
 
 let config: Promise<SiteConfig> | undefined

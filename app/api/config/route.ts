@@ -27,5 +27,14 @@ export async function GET() {
         imageBudget: imageBudgetOf(env.AI_MODEL?.trim()),
         // Whether the editor's actions are kept (in Langfuse)
         usageLog: !!getLangfuseClient(),
+        // 0G demo: PostHog page view counts, when the demo host sets both
+        posthog:
+            env.POSTHOG_PROJECT_TOKEN && env.REPO_TAG
+                ? {
+                      token: env.POSTHOG_PROJECT_TOKEN,
+                      host: env.POSTHOG_HOST || "https://us.i.posthog.com",
+                      repo: env.REPO_TAG,
+                  }
+                : undefined,
     })
 }

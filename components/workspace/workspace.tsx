@@ -273,6 +273,10 @@ function WorkspaceLayout() {
     return (
         <div
             className="fixed inset-0 overflow-hidden bg-canvas"
+            style={{
+                // 0G demo: ends above the demo notice (components/demo-notice)
+                bottom: "var(--demo-notice-height, 0px)",
+            }}
             data-testid="workspace"
         >
             {/* One canvas for both layouts: a new one would reload draw.io
