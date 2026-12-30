@@ -1067,6 +1067,9 @@ function compatibleModel(
         ...(privateApi && {
             fetch: privateApiFetch,
             transformRequestBody: withoutThinking,
+            // 0gm-1.0 follows a JSON schema. Asked only for "a JSON object",
+            // it can leave out fields that the screenshot check needs.
+            supportsStructuredOutputs: true,
         }),
     })(modelId)
     return wrapLanguageModel({
